@@ -34,7 +34,7 @@ And finally, the `home` directory is located in the so-called _root of the files
 The root is the top-most directory where everything for our operating system is stored in (it's not possible to go "above" this special root directory).
 
 When we use the shell, we need to specify the location of files and directories using an "address" (similarly to how you specify an internet address to reach a given website).
-Let's explore this from our shell terminal.  
+Let's explore this from our shell terminal.
 First let's find out where we are by running a command called `pwd` (which stands for "print working directory").
 Directories are like _places_ - at any time while we are using the shell we are in exactly one place, called our **current working directory**.
 Commands mostly read and write files in the current working directory, so knowing where you are before running a command is important.
@@ -48,7 +48,7 @@ pwd
 ```
 
 Here, the computer's response is `/home/participant`, which is our **home directory**, the default when opening a new shell terminal.
-The name "participant" is our _username_.  
+The name "participant" is our _username_.
 If the user "wren" was logged in, they would see `/home/wren` as their default working directory.
 
 Notice how the location of this folder is specified:
@@ -64,8 +64,8 @@ This way of representing file or directory locations is called a **path**.
 
 #### The `/` slash
 
-Notice that there are two meanings for the `/` character. 
-When it appears at the beginning of a file or directory name, it refers to the root directory. 
+Notice that there are two meanings for the `/` character.
+When it appears at the beginning of a file or directory name, it refers to the root directory.
 When it appears _inside_ a name, it's a separator.
 
 :::
@@ -149,7 +149,7 @@ In our example the `~` is equivalent to `/home/participant`.
 
 ### Going "up" a directory
 
-We now know how to go _down_ the directory tree, but how do we go _up_? 
+We now know how to go _down_ the directory tree, but how do we go _up_?
 We might try the following:
 
 ```bash
@@ -175,7 +175,7 @@ Sure enough, if we run `pwd` after running `cd ..`, we're back in `/home/partici
 
 #### Tab completion
 
-Sometimes file and directory names get too long and it's tedious to have to type the full name, for example when moving with `cd`.  
+Sometimes file and directory names get too long and it's tedious to have to type the full name, for example when moving with `cd`.
 We can let the shell do most of the work through what is called **tab completion**.
 Let's say we are in the `/home/participant/Desktop/data-shell` and we type:
 
@@ -214,7 +214,7 @@ For example:
 - `???ane.pdb` matches three characters followed by `ane.pdb`, giving `cubane.pdb  ethane.pdb  octane.pdb`.
 
 When the shell sees a wildcard, it expands the wildcard to create a list of matching filenames _before_ running the command that was asked for.
-As an exception, if a wildcard expression does not match any file, _Bash_ will pass the expression as an argument to the command as it is.  
+As an exception, if a wildcard expression does not match any file, _Bash_ will pass the expression as an argument to the command as it is.
 For example typing `ls *.pdf` in the `molecules` directory (which does not contain any PDF files) results in an error message that there is no file called `*.pdf`.
 
 :::{.callout-note}
@@ -226,9 +226,9 @@ However, there are other wildcards available, and you can find more information 
 
 ## Finding Files
 
-Often, it's useful to be able to find files that have a particular pattern in their name. 
-We can use the `find` command to achieve this. 
-Here is an example, where we try to find all the CSV files that exist under our `data-shell` folder: 
+Often, it's useful to be able to find files that have a particular pattern in their name.
+We can use the `find` command to achieve this.
+Here is an example, where we try to find all the CSV files that exist under our `data-shell` folder:
 
 ```bash
 find . -type f -name "*.csv"
@@ -270,9 +270,9 @@ coronavirus/variants/uk_variants.csv
 
 Notice how the `sequencing/sample_metadata.csv` file is not returned in this case.
 
-The `find` command has many more options to configure the search results (you can check these with `man find`). 
+The `find` command has many more options to configure the search results (you can check these with `man find`).
 One option that can sometimes be useful is to find AND delete all the files.
-For example the following command would delete all files with `.txt` extension: 
+For example the following command would delete all files with `.txt` extension:
 
 ```bash
 find . -type f -name "*.txt" -delete
@@ -284,23 +284,23 @@ So, always make sure to run the command _without the `-delete` option first_ to 
 ::: {.callout-note collapse=true}
 #### What's in a file name?
 
-You may have noticed that all of the files in our data directory are named "something dot something". 
-For example `README.txt`, which indicates this is a plain text file. 
+You may have noticed that all of the files in our data directory are named "something dot something".
+For example `README.txt`, which indicates this is a plain text file.
 
-The second part of such a name is called the **filename extension**, and indicates what type of data the file holds. 
+The second part of such a name is called the **filename extension**, and indicates what type of data the file holds.
 Here are some common examples:
 
 - `.txt` is a plain text file.
-- `.csv` is a text file with tabular data where each column is separated by a comma. 
+- `.csv` is a text file with tabular data where each column is separated by a comma.
 - `.tsv` is like a CSV but values are separated by a tab.
 - `.log` is a text file containing messages produced by a software while it runs.
 - `.pdf` indicates a PDF document.
 - `.png` is a PNG image.
 
-This is just a convention: we can call a file `mydocument` or almost anything else we want. 
-However, most people use two-part names most of the time to help them (and their programs) tell different kinds of files apart. 
+This is just a convention: we can call a file `mydocument` or almost anything else we want.
+However, most people use two-part names most of the time to help them (and their programs) tell different kinds of files apart.
 
-This is just a convention, albeit an important one. 
+This is just a convention, albeit an important one.
 Files contain bytes: it's up to us and our programs to interpret those bytes according to the rules for plain text files, PDF documents, configuration
 files, images, and so on.
 
@@ -369,7 +369,7 @@ Starting from `/home/amanda/data`, which of the following commands could Amanda 
 #### Wildcards
 {{< level 1 >}}
 
-Go into the `molecules` directory of the course materials. 
+Go into the `molecules` directory of the course materials.
 Which `ls` command(s) will produce this output?
 
 ```
@@ -383,11 +383,11 @@ ethane.pdb   methane.pdb
 
 ::: {.callout-answer collapse=true}
 
-1. No. This shows all files whose names contain zero or more characters (`*`) followed by the letter `t`, then zero or more characters (`*`) followed by `ane.pdb`.  
-   This gives `ethane.pdb  methane.pdb  octane.pdb  pentane.pdb`. 
-2. No. This shows all files whose names start with zero or more characters (`*`) followed by the letter `t`, then a single character (`?`), then `ne.` followed by zero or more characters (`*`).  
+1. No. This shows all files whose names contain zero or more characters (`*`) followed by the letter `t`, then zero or more characters (`*`) followed by `ane.pdb`.
+   This gives `ethane.pdb  methane.pdb  octane.pdb  pentane.pdb`.
+2. No. This shows all files whose names start with zero or more characters (`*`) followed by the letter `t`, then a single character (`?`), then `ne.` followed by zero or more characters (`*`).
    This will give us `octane.pdb` and `pentane.pdb` but doesn't match anything which ends in `thane.pdb`.
-3. **Yes**. This fixes the problems of option 2 by matching two characters (`??`) between `t` and `ne`. 
+3. **Yes**. This fixes the problems of option 2 by matching two characters (`??`) between `t` and `ne`.
 4. No. This only shows files starting with `ethane.`.
 :::
 :::
@@ -400,17 +400,12 @@ ethane.pdb   methane.pdb
 - The filesystem is organised in a hierarchical way.
 - Every user has a home directory, which on Linux is `/home/username/`.
 - Locations in the filesystem are represented by a **path**:
-  - The `/` used at the _start_ of a path means the "root" directory (the start of the filesystem). 
-  - `/` used in the _middle_ of the path separates different directories. 
+  - The `/` used at the _start_ of a path means the "root" directory (the start of the filesystem).
+  - `/` used in the _middle_ of the path separates different directories.
 - Some of the commands used to navigate the filesystem are:
   - `pwd` to print the working directory (or the current directory)
   - `ls` to list files and directories
   - `cd` to change directory
-- Directories can be created with the `mkdir` command.
-- Files can be moved and/or renamed using the `mv` command.
-- Files can be copied with the `cp` command. To copy an entire directory (and its contents) we need to use `cp -r` (the `-r` option will copy files **r**ecursively).
-- Files can be removed with the `rm` command. To remove an entire directory (and its contents) we need to use `rm -r`  (the `-r` option will remove files **r**ecursively).
-  - Deleting files from the command line is _permanent_.
 - We can operate on multiple files using the `*` wildcard, which matches "zero or more characters". For example `ls *.txt` would list all files that have a `.txt` file extension.
 - The `find` command can be used to find the location of files matching a specific name pattern.
 :::
