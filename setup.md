@@ -49,6 +49,8 @@ To get ready for our workshop please download and setup the **MobaXterm** applic
 - Go the the [**MobaXterm download page**](https://mobaxterm.mobatek.net/download-home-edition.html).
 - Download the **Portable edition** (blue button).
 - **Unzip the file** and copy the folder to a convenient location, such as your Desktop.
+  - **Important:** You need to unzip the file (right-click and select "Extract All"), not just open it with double-click.
+  - **Important:** When moving MobaXterm to your Desktop (or other location of your choice), make sure to move the entire folder, not just the executable file, otherwise it will not work correctly.
 - Open the folder and double-click the executable file called **MobaXterm_Personal_XX.X.exe**.
   - If asked "Do you want to allow public and private networks to access this app?" press **Allow**.
 - Click on **Start local terminal**.
